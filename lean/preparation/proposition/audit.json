@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "全零和全一的常值染色也在范围内，分别处理划分的一边为空的情形。",
+      "clause": "two-colouring",
+      "conclusion": "同一个全称量词要求为每种染色分别找到一个满足完整和集同色性的无限集。",
+      "definitions": "Fin 2 的两个元素对应零和一。一个颜色原像及其补集对应 Owings 的任意子集划分。",
+      "dependencies": "此处只用 Lean 的自然数、Fin 2 和函数类型，颜色类由原像定义。",
+      "hypotheses": "颜色函数任意，原刊没有满射、密度、进展或可容许划分等额外假设。",
+      "nonvacuity": "例如常值零的染色合法，且全集是该染色的无限见证，输入域与见证条件均有实例。",
+      "quantifiers": "外层全称量化所有从自然数到两个颜色标签的函数，位于无限见证的存在量词之前。",
+      "scope_and_credit": "任意二分来自 Owings 1974 年的原问，Huang 等人定理 1.1 对该全称范围作肯定回答。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集和每个有限集都不满足 A.Infinite，删去见证里的零不会破坏无限性。",
+      "clause": "infinite-witness",
+      "conclusion": "A.Infinite 与同色结论须同时成立。原刊要求一个无限集的全部和落在某一侧。",
+      "definitions": "Set ℕ 对应自然数子集。A.Infinite 要求集合含无限多个不同元素。",
+      "dependencies": "见证的类型与无限性由 Mathlib 的 Set 与 Set.Infinite 表达，无需另外定义或构造序列。",
+      "hypotheses": "见证只须为无限的自然数子集，题面和 Lean 都没有规定密度、序列形式或见证自身的颜色。",
+      "nonvacuity": "自然数全集是无限集的实例。无限的 A 非空，任选 a 属于 A 即得到和集的成员 a+a。",
+      "quantifiers": "每个给定染色后存在一个自然数集合，后续所有和与颜色等式共用这个集合。",
+      "scope_and_credit": "对应 E 2494 的无限集要求，也对应定理 1.1 的无限 B。字母更换不改变见证的取值域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许两加数相等，也允许 n 与 m 相等。若零属于 A，所有由零参与的合法和都受条件约束。",
+      "clause": "full-sumset",
+      "conclusion": "任意两个和的颜色都相等，包含每个 a+a 与不同加数组成的和之间的比较。",
+      "definitions": "Pointwise 下的集合加法由两个集合成员的和组成。两份集合都是 A，允许重复同一个成员。",
+      "dependencies": "Target.lean 打开 Pointwise 后使用 Mathlib 的集合加法。颜色比较是 Fin 2 中的相等关系。",
+      "hypotheses": "等式的局部前提只有 n 和 m 都属于 A+A。加数之间没有互异、严格顺序或平移条件。",
+      "nonvacuity": "无限 A 中任选 a 即有 a+a 属于 A+A，因此全称比较的范围非空，不能凭空集得到见证。",
+      "quantifiers": "对 A+A 的两个成员 n 和 m 分别全称量化。每个成员来自两个独立选取的 A 中元素。",
+      "scope_and_credit": "Owings 原刊对两加数只要求属于 A，Erdős 第 104 页明确允许 i=j，Huang 等人第 3.2 节证明含对角项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "唯一的域差异是零。删零至多去掉一个元素，保留无限性，且剩余加数的和都是正数。",
+      "clause": "natural-number-domain",
+      "conclusion": "正整数见证可直接用于含零域的限制染色。反向延拓染色所得的无限见证删零后，和集缩为原和集的子集。",
+      "definitions": "Lean 的 ℕ 含零。Huang 等人的第 2 节用 ℕ 表示正整数，用 ℕ₀ 表示含零自然数。",
+      "dependencies": "起点转换使用限制、单点延拓与无限集删有限元素。论文第 3 节开头也明确使用删零论证。",
+      "hypotheses": "将含零染色限制到正整数，或给正整数染色任意指定零的颜色，两种做法都适用于任意二色染色。",
+      "nonvacuity": "删零后还有无限多正整数见证元素，至少有一个正的对角和可用来确定颜色。",
+      "quantifiers": "着色函数和见证集合都取同一自然数域。转换起点时，全称染色和存在见证的顺序保持一致。",
+      "scope_and_credit": "Owings 原刊写自然数而未说明起点。Huang 等人明言采用正整数，冻结稿标明 Lean 的含零约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B 为空或全域时，另一侧仍给出全集作为见证。两侧的选择可以随染色改变。",
+      "clause": "partition-equivalence",
+      "conclusion": "同侧包含等价于颜色在 A+A 上恒定。由两两相等推出同侧时，可取一个 a+a 来确定共同颜色。",
+      "definitions": "取颜色零的原像作为 B，其余元素的颜色都是一。反过来，任意 B 都定义一个二值指示染色。",
+      "dependencies": "对应关系只用二元穷尽、原像和集合补。证明该闭合 Prop 或其否定分别回答原刊的肯定或否定方向。",
+      "hypotheses": "原刊对 B 和其补集不加额外限制，Lean 也不要求两种颜色均被使用。",
+      "nonvacuity": "A 无限保证可选 a 属于 A，且 a+a 确实是和集成员，故有共同颜色可用于识别分支。",
+      "quantifiers": "任意 B 对应任意二色函数。在给定 B 后选择一个无限 A，再确定其全和集落入哪一侧。",
+      "scope_and_credit": "Owings 是 E 2494 的提出者。后来文献的完整肯定证明保存在单独的 written-proof 引文。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相等加数和零的情形已在中文假设说明。常值染色与所有其他二色函数有相同适用范围。",
+      "clause": "chinese-statement",
+      "conclusion": "所求为整个全和集同色。Lean 的两个成员颜色相等表达整集上恒定，包含每个二倍项。",
+      "definitions": "中文假设给出相同的二色标签、含零自然数和全和集定义，与英文题面及 Lean 相符。",
+      "dependencies": "冻结稿中英题面和假设与管理员摘录逐字段相同，指定 KaTeX 0.19.1 严格解析了共 26 处公式。",
+      "hypotheses": "中文的任意与 Lean 的全称量词相符，题面不限制颜色类或无限见证的额外结构。",
+      "nonvacuity": "无限要求阻止空集充当见证，A 中任一元素的二倍又保证同色结论所涉及的和集非空。",
+      "quantifiers": "中文将任意二染色放在无限集存在之前。Lean 再分别全称量化两个和集成员。",
+      "scope_and_credit": "中文录入的是 Owings 的原始二色问句。与英文共用同一来源登记、冻结命题和书面证明引文。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9fed5d1739ad7ec64ea9ccb764bc17722fc543bd5a9607658328b0ba0061449f",
+  "repository": "lean4human/L4H-20261214-192150-F866-OwingsInfiniteMonochromaticSumsetInTwoColors",
+  "reviewer_operation": "site-review-b4EORI7R5mYu2Ol4FNQKM660r0Ti7AWEgS1-R1m0IlE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊 E 2494 对任意 B 提问，要求同一个无限自然数子集 A 的全部 a₁+a₂ 落在 B 或其补集中。按 B 着零色、补集着一色，可用 Lean 全称命题取得见证，取和集中的一个对角和即可确定落入的那侧。反过来，对任意颜色函数取零色原像 B，原问的见证使其中所有和的颜色两两相等。对角和由定义允许，原问的任意 B 也包含空集和全集。含零版本限制到正整数后可直接复用正整数见证，正整数版本要求的见证也可由延拓染色所得无限集删零获得。故 Lean 命题及其否定分别准确对应原问的肯定和否定。Huang 等人 arXiv v3 定理 1.1 和第 3 节给出完整肯定书面证明，管理员摘录同一 revision 的第 5 条引文已保存 written-proof。",
+  "source_digest": "c1e322c5a770e80944e9bde08fe061c1a8f85d868a0a4ea960b512104771aa98",
+  "target_id": "proposition"
+}
