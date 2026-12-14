@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-192150-F866-OwingsInfiniteMonochromaticSumsetInTwoColors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d4daff479b02e58e5ef1ee72c5a68c92e1a1ce00d4721bff1585d7a9490bfd5b",
+      "source": {
+        "revision": "a649f1c20af91c572363d07079ef55257ca3be3a",
+        "path": "README.md",
+        "sha256": "563f869bbccf5462fa62fe2b315947f5ae4c5ddfff654ba40ac5d017a37af9d1",
+        "authors": [
+          "J. C. Owings, Jr."
+        ],
+        "locator": "The American Mathematical Monthly 81(8), October 1974, p. 902, Elementary Problems, E 2494.",
+        "prior_credit": "J. C. Owings, Jr. posed the two-colour problem in 1974. Wen Huang, Zhengxing Lian, Song Shao, Rongzhong Xiao, Leiye Xu and Shuhao Zhang give an affirmative proof in Theorem 1.1 and Section 3 of their July 2026 preprint, version 3. Neil Hindman established the three-colour obstruction in 1979."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every two-colouring $\\chi\\colon\\mathbb N\\to\\{0,1\\}$, does there exist an infinite set $A\\subseteq\\mathbb N$ for which the full sumset $A+A$ is monochromatic? In Owings’s original partition formulation, for every subset $B\\subseteq\\mathbb N$, the required infinite set has $A+A\\subseteq B$ or $A+A\\subseteq\\mathbb N\\setminus B$.",
+          "title": "Owings’s sumset question on infinite monochromatic sumsets in two colours (Erdős Problem 1199)",
+          "value": "The target captures the two-colour case of the partition problem for infinite sumsets, including doubles. Together with Hindman’s three-colour obstruction it identifies the exact finite-colour threshold and gives Lean a precise statement to check against the written proof."
+        },
+        "zh": {
+          "statement": "对自然数的任意二染色 $\\chi\\colon\\mathbb N\\to\\{0,1\\}$，是否总存在无限集 $A\\subseteq\\mathbb N$，使整个和集 $A+A$ 同色？ Owings 的原题采用划分表述。对任意 $B\\subseteq\\mathbb N$，所求无限集满足 $A+A\\subseteq B$ 或 $A+A\\subseteq\\mathbb N\\setminus B$。",
+          "title": "Owings 和集问题（二染色的同色无限和集，Erdős 第 1199 题）",
+          "value": "形式化目标固定了无限和集在任意二染色下的同色性，并把每个元素的倍数纳入同一条件。结合 Hindman 的三色反例，这给出该性质成立的确切颜色数阈值，也为核验已有书面证明提供精确目标。"
+        }
+      }
+    }
+  }
 }
