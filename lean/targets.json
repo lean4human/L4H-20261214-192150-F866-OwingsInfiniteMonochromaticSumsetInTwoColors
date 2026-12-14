@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d4daff479b02e58e5ef1ee72c5a68c92e1a1ce00d4721bff1585d7a9490bfd5b",
-      "source": {
-        "revision": "829d75f3db8f3d68edca07f69e33077d5d8c6de7",
-        "path": "README.md",
-        "sha256": "c1e322c5a770e80944e9bde08fe061c1a8f85d868a0a4ea960b512104771aa98",
-        "authors": [
-          "J. C. Owings, Jr."
-        ],
-        "locator": "The American Mathematical Monthly 81(8), October 1974, p. 902, Elementary Problems, E 2494.",
-        "prior_credit": "J. C. Owings, Jr. posed the two-colour problem in 1974. Wen Huang, Zhengxing Lian, Song Shao, Rongzhong Xiao, Leiye Xu and Shuhao Zhang give an affirmative proof in Theorem 1.1 and Section 3 of their July 2026 preprint, version 3. Neil Hindman established the three-colour obstruction in 1979."
-      },
       "reading": {
         "en": {
           "statement": "For every two-colouring $\\chi\\colon\\mathbb N\\to\\{0,1\\}$, does there exist an infinite set $A\\subseteq\\mathbb N$ for which the full sumset $A+A$ is monochromatic? In Owings’s original partition formulation, for every subset $B\\subseteq\\mathbb N$, the required infinite set has $A+A\\subseteq B$ or $A+A\\subseteq\\mathbb N\\setminus B$.",
@@ -35,7 +23,43 @@
           "title": "Owings 和集问题（二染色的同色无限和集，Erdős 第 1199 题）",
           "value": "形式化目标固定了无限和集在任意二染色下的同色性，并把每个元素的倍数纳入同一条件。结合 Hindman 的三色反例，这给出该性质成立的确切颜色数阈值，也为核验已有书面证明提供精确目标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "重复加数必须保留，含零见证允许零参与求和。常值染色和空颜色类均属范围。有限见证由无限性条件排除。",
+        "correspondence": {
+          "conclusion": "全和集上的任意两个成员取得相同颜色，故整个和集落在同一侧。",
+          "correspondence": "二分给出指示染色，染色给出一个颜色类及其补集。和集非空，可以用其中任一对角和确定共同颜色。",
+          "definitions": "Lean 中 Fin 2 表示两种颜色，Set ℕ 表示自然数集合，Pointwise 集合加法给出全和集。任意两项可取同一元素。",
+          "hypotheses": "颜色函数任意。无限性是存在见证必须满足的条件。原刊对两色划分没有可容许性等附加条件。",
+          "reviewer": "site-review-b4EORI7R5mYu2Ol4FNQKM660r0Ti7AWEgS1-R1m0IlE",
+          "scope": "此目标覆盖完整二色两项和问题。三色反例、仅比较不同加数、三项和及加权问题各自具有不同命题范围。",
+          "source_statement": "Owings 在 Monthly 第 81 卷第 8 期印刷第 902 页的 E 2494 要求证明或反驳，对任意子集 B，存在无限 A，使 A+A 落在 B 或其补集中。"
+        },
+        "dependencies": "目标只引入 Mathlib 并打开 Pointwise。书面答案使用 Huang 等人 v3 定理 1.1，其第 3.5 节用第 2.14 定理闭合矛盾。固定上游二色声明含 sorry，正式 Lean 验收以题仓 CI 回执为准。",
+        "domains": "核对任意自然数二染色、自然数的无限子集及其中两元素之和。Lean 自然数含零，论文采用正整数。限制染色、任意延拓和从见证删零给出双向等价。",
+        "evidence": {
+          "audit_sha256": "fcb8a31976f358fd0bdb1ad15042d1964842d1fa1baaca7b84d13ed133d9a54e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9fed5d1739ad7ec64ea9ccb764bc17722fc543bd5a9607658328b0ba0061449f"
+        },
+        "nonvacuity": "自然数全集在常值染色下是无限见证。对任一无限见证，a+a 属于其全和集，故可从两两颜色相等确定一个实际的共同颜色。",
+        "preparer": "site-publication-829d75f3db8f3d68edca07f69e33077d5d8c6de7",
+        "reviewer": "site-review-b4EORI7R5mYu2Ol4FNQKM660r0Ti7AWEgS1-R1m0IlE",
+        "source_sha256": "c1e322c5a770e80944e9bde08fe061c1a8f85d868a0a4ea960b512104771aa98",
+        "target_digest": "d4daff479b02e58e5ef1ee72c5a68c92e1a1ce00d4721bff1585d7a9490bfd5b"
+      },
+      "source": {
+        "authors": [
+          "J. C. Owings, Jr."
+        ],
+        "locator": "The American Mathematical Monthly 81(8), October 1974, p. 902, Elementary Problems, E 2494.",
+        "path": "README.md",
+        "prior_credit": "J. C. Owings, Jr. posed the two-colour problem in 1974. Wen Huang, Zhengxing Lian, Song Shao, Rongzhong Xiao, Leiye Xu and Shuhao Zhang give an affirmative proof in Theorem 1.1 and Section 3 of their July 2026 preprint, version 3. Neil Hindman established the three-colour obstruction in 1979.",
+        "revision": "829d75f3db8f3d68edca07f69e33077d5d8c6de7",
+        "sha256": "c1e322c5a770e80944e9bde08fe061c1a8f85d868a0a4ea960b512104771aa98"
+      },
+      "state": "ready",
+      "target_digest": "d4daff479b02e58e5ef1ee72c5a68c92e1a1ce00d4721bff1585d7a9490bfd5b"
     }
   }
 }
